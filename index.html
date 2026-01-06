@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>14 Unique Button Designs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .button-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .button-section h3 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* Button 1: Glass Morphism */
+        .btn-glass {
+            position: relative;
+            padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .btn-glass::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-glass:hover::before {
+            left: 100%;
+        }
+
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Button 2: 3D Layered */
+        .btn-3d {
+            position: relative;
+            padding: 15px 30px;
+            background: #ff6b6b;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow:
+                0 8px 0 #c44569,
+                0 8px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-3d:active {
+            transform: translateY(8px);
+            box-shadow:
+                0 0 0 #c44569,
+                0 0 0 rgba(0, 0, 0, 0.3);
+        }
+
+        /* Button 3: Animated Gradient */
+        .btn-gradient {
+            padding: 15px 30px;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            animation: gradientShift 4s ease infinite;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gradient:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(238, 119, 82, 0.4);
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Button 4: Neon Glow */
+        .btn-neon {
+            padding: 15px 30px;
+            background: #000;
+            border: 2px solid #00ffff;
+            border-radius: 15px;
+            color: #00ffff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-neon::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #00ffff);
+            border-radius: 15px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn-neon:hover::before {
+            opacity: 1;
+            animation: neonPulse 2s infinite;
+        }
+
+        .btn-neon:hover {
+            color: #000;
+            background: #00ffff;
+            box-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff;
+        }
+
+        @keyframes neonPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Button 5: Wood Texture */
+        .btn-wood {
+            padding: 15px 30px;
+            background:
+                radial-gradient(ellipse at top, #8b4513, #654321),
+                linear-gradient(45deg, #daa520 25%, transparent 25%),
+                linear-gradient(-45deg, #daa520 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #daa520 75%),
+                linear-gradient(-45deg, transparent 75%, #daa520 75%);
+            background-size: 20px 20px, 20px 20px, 20px 20px, 20px 20px, 20px 20px;
+            background-position: 0 0, 10px 10px, 10px 10px, 0 10px, 10px 0;
+            border: 2px solid #654321;
+            border-radius: 8px;
+            color: #f4e4bc;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+        }
+
+        .btn-wood:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Button 6: Liquid Wave */
+        .btn-liquid {
+            position: relative;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-liquid::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s;
+            border-radius: 25px;
+        }
+
+        .btn-liquid:hover::before {
+            left: 100%;
+        }
+
+        .btn-liquid::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #fff, transparent);
+            border-radius: 0 0 25px 25px;
+            animation: wave 2s infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: scaleX(0); opacity: 0; }
+            50% { transform: scaleX(1); opacity: 1; }
+        }
+
+        /* Button 7: Crystal Facet */
+        .btn-crystal {
+            position: relative;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(173, 216, 230, 0.8));
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            border-radius: 10px;
+            color: #2c3e50;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(173, 216, 230, 0.3);
+        }
+
+        .btn-crystal:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 0 30px rgba(173, 216, 230, 0.6);
+        }
+
+        /* Button 8: Magnetic */
+        .btn-magnetic {
+            position: relative;
+            padding: 15px 30px;
+            background: #e74c3c;
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            overflow: hidden;
+        }
+
+        .btn-magnetic::before {
+            content: '⚡';
+            position: absolute;
+            left: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            transition: left 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .btn-magnetic:hover::before {
+            left: 10px;
+        }
+
+        .btn-magnetic:hover {
+            transform: scale(1.05);
+            background: #c0392b;
+        }
+
+        /* Button 9: Holographic */
+        .btn-holo {
+            position: relative;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #ff0000, #ff8000, #ffff00, #80ff00, #00ff00, #00ff80, #00ffff, #0080ff, #0000ff, #8000ff, #ff00ff, #ff0080);
+            background-size: 400% 400%;
+            border: none;
+            border-radius: 20px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            animation: hologram 3s linear infinite;
+            transition: all 0.3s ease;
+        }
+
+        .btn-holo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes hologram {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Button 10: Retro Vintage */
+        .btn-retro {
+            position: relative;
+            padding: 15px 30px;
+            background: linear-gradient(145deg, #ff6b9d, #c44569);
+            border: 3px solid #2c3e50;
+            border-radius: 0;
+            color: #2c3e50;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.2s ease;
+            box-shadow: inset 0 0 0 0 #2c3e50;
+        }
+
+        .btn-retro:hover {
+            background: #2c3e50;
+            color: #ff6b9d;
+            box-shadow: inset 0 0 0 3px #ff6b9d;
+        }
+
+        /* Button 11: Particle Effect */
+        .btn-particle {
+            position: relative;
+            padding: 15px 30px;
+            background: #9b59b6;
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-particle::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.6s ease;
+        }
+
+        .btn-particle:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-particle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(155, 89, 182, 0.6);
+        }
+
+        /* Button 12: Morphing Shape */
+        .btn-morph {
+            position: relative;
+            padding: 15px 30px;
+            background: #f39c12;
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            clip-path: circle(50%);
+        }
+
+        .btn-morph:hover {
+            border-radius: 0;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            transform: rotate(45deg);
+            background: #e67e22;
+        }
+
+        /* Button 13: Metallic Chrome */
+        .btn-metal {
+            position: relative;
+            padding: 15px 30px;
+            background: linear-gradient(145deg, #ffffff, #e0e0e0, #ffffff);
+            border: 2px solid #c0c0c0;
+            border-radius: 15px;
+            color: #333;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow:
+                0 0 0 1px #f0f0f0,
+                0 2px 4px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+        }
+
+        .btn-metal:hover {
+            transform: translateY(-2px);
+            box-shadow:
+                0 4px 8px rgba(0, 0, 0, 0.3),
+                0 0 0 1px #f0f0f0,
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        .btn-metal:active {
+            transform: translateY(0);
+            box-shadow:
+                0 0 0 1px #f0f0f0,
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        /* Button 14: Organic Nature */
+        .btn-organic {
+            position: relative;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            border: none;
+            border-radius: 50px 20px 50px 20px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .btn-organic::before {
+            content: '🌿';
+            position: absolute;
+            left: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            transition: left 0.3s ease;
+        }
+
+        .btn-organic::after {
+            content: '🌸';
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            transition: right 0.3s ease;
+        }
+
+        .btn-organic:hover::before {
+            left: 10px;
+        }
+
+        .btn-organic:hover::after {
+            right: 10px;
+        }
+
+        .btn-organic:hover {
+            border-radius: 20px 50px 20px 50px;
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(39, 174, 96, 0.4);
+        }
+
+        .title {
+            text-align: center;
+            color: white;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="title">14 Unique Button Designs</div>
+    <div class="subtitle">Hover over each button to see the interactive effects</div>
+
+    <div class="container">
+        <div class="button-section">
+            <h3>Glass Morphism</h3>
+            <button class="btn-glass">Click Me</button>
+        </div>
+
+        <div class="button-section">
+            <h3>3D Layered</h3>
+            <button class="btn-3d">Click Me</button>
+        </div>
+
+        <div class="button-section">
+            <h3>Animated Gradient</h3>
+            <button class="btn-gradient">Click Me</button>
+        </div>
+
+        <div class="button-section">
+            <h3>Neon Glow</h3>
+            <button class="btn-neon">Click Me</button>
+        </div>
+
+        <div class="button-section">
+            <h3>Wood Texture</h3>
+            <button class="btn-wood">Click Me</button>
+        </div>
+
+        <div class="button-section">
+            <h3>Liquid Wave</h3>
+            <button class="btn-liquid">Click Me</button>
+        </div>
+
+        <div class="button-section">
+            <h3>Crystal Facet</h3>
+            <button class="btn-crystal">Click Me</button>
+        </div>
+
+        <div class="button-section">
+            <h3>Magnetic</h3>
+            <button class="btn-magnetic">Click Me</button>
+        </div>
+
+        <div class="button-section">
+            <h3>Holographic</h3>
+            <button class="btn-holo">Click Me</button>
+        </div>
+
+        <div class="button-section">
+            <h3>Retro Vintage</h3>
+            <button class="btn-retro">Click Me</button>
+        </div>
+
+        <div class="button-section">
+            <h3>Particle Effect</h3>
+            <button class="btn-particle">Click Me</button>
+        </div>
+
+        <div class="button-section">
+            <h3>Morphing Shape</h3>
+            <button class="btn-morph">Click Me</button>
+        </div>
+
+        <div class="button-section">
+            <h3>Metallic Chrome</h3>
+            <button class="btn-metal">Click Me</button>
+        </div>
+
+        <div class="button-section">
+            <h3>Organic Nature</h3>
+            <button class="btn-organic">Click Me</button>
+        </div>
+    </div>
+
+    <script>
+        // Add click handlers for all buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function() {
+                // Simple click feedback
+                this.style.transform += ' scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = this.style.transform.replace(' scale(0.95)', '');
+                }, 150);
+            });
+        });
+
+        // Add some dynamic effects
+        const buttons = document.querySelectorAll('button');
+        buttons.forEach((button, index) => {
+            // Stagger animation on load
+            button.style.opacity = '0';
+            button.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                button.style.transition = 'all 0.5s ease';
+                button.style.opacity = '1';
+                button.style.transform = 'translateY(0)';
+            }, index * 100);
+        });
+    </script>
+</body>
+</html>
